@@ -1,8 +1,22 @@
 # Curb-to-door delivery robot: first prototype (simulation)
 
-Three simple robot concepts carry a parcel from a self-driving delivery vehicle at the curb,
-up the driveway and walkway of a suburban Texas single-family house, up the porch steps,
-and drop it at the front door, in MuJoCo.
+A small robot that rides with a delivery vehicle and carries a parcel the last stretch: from the curb, up the
+driveway and walkway of a suburban Texas single-family house, up the porch steps, to the front door.
+This repo holds the MuJoCo simulation, three robot concepts, the experiments, and the reasoning behind them.
+
+**Result so far:** build the tracked robot with front flippers first. In 126 randomized simulated deliveries it made
+16 of 18 runs on ordinary 6 to 7 in steps and curbs, and when it failed it stalled instead of falling. No design is
+reliable yet on code-limit (7.75 in) or wet steps.
+
+## Docs
+
+1. [Environment and obstacles](docs/01-environment-and-obstacles.md): the delivery path, obstacles, design requirements
+2. [Regulations and codes](docs/02-regulations.md): Texas personal delivery device law, residential stair code
+3. [Design process](docs/03-design-process.md): brainstorm of 8 concepts, why 3 were modeled, dev log of decisions and fixes
+4. [Experiment results](docs/04-experiment-results.md): 126 randomized runs, failure modes, evaluator's experiments
+5. [Limitations](docs/05-limitations.md): what the sim gets wrong and what it leaves out
+6. [Roadmap and competition](docs/06-roadmap-and-competition.md): recommendation, v0 prototype, 12-month plan, RIVR/Amazon
+7. [Independent evaluation](out/evaluation.md): the separate evaluator's full report
 
 ## Folders
 - `sim/scene.py`   parametric house course (curb, driveway apron, sidewalk, 5% driveway, walkway with a heaved slab, porch steps, porch, door mat)
@@ -10,7 +24,7 @@ and drop it at the front door, in MuJoCo.
 - `sim/course.py`  builds a model, runs the mission (path following, step handling, door drop), scores it, optional MP4
 - `sim/sweep.py`   all designs x 7 scenarios (code-max steps, no curb cut, wet, heave...)
 - `sim/export_models.py`  GLB/STL exports + 4-view render sheets
-- `out/`  mission videos and storyboards (recorded with a 6.5 kg parcel before a weight bug was fixed), render sheets, GLB/STL models, `montecarlo_table.md` (126 randomized runs, current), `evaluation.md` (independent evaluator + 12-month roadmap)
+- `out/`  storyboards from the mission videos (videos are not in git; recorded with a 6.5 kg parcel before a weight bug was fixed), render sheets, GLB/STL models, `montecarlo_table.md` (126 randomized runs, current), `evaluation.md` (independent evaluator + 12-month roadmap)
 - `eval/` the evaluator's own experiment script and results
 
 ## Run

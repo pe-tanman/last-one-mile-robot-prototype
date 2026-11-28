@@ -3,7 +3,7 @@
   "length_m": 1.146,
   "width_m": 0.61,
   "height_m": 0.631,
-  "mass_with_parcel_kg": 44.3,
+  "mass_with_parcel_kg": 41.8,
   "params": {
    "flipper_len": 0.31,
    "track_r": 0.06,
@@ -17,7 +17,7 @@
   "length_m": 1.279,
   "width_m": 0.56,
   "height_m": 0.655,
-  "mass_with_parcel_kg": 43.3,
+  "mass_with_parcel_kg": 40.8,
   "params": {
    "arm": 0.19,
    "wheel_r": 0.075,
@@ -31,7 +31,7 @@
   "length_m": 1.08,
   "width_m": 0.574,
   "height_m": 0.715,
-  "mass_with_parcel_kg": 44.3,
+  "mass_with_parcel_kg": 41.8,
   "params": {
    "wheel_r": 0.12,
    "spacing": 0.42,
