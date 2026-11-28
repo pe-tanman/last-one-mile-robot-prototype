@@ -1,0 +1,962 @@
+[
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 46.1,
+  "progress_m": 15.76,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 42.2,
+  "max_roll_deg": 4.0,
+  "parcel_peak_g": 2.87,
+  "parcel_p95_g": 1.2,
+  "energy_Wh": 2.791,
+  "parcel_final": [
+   9.75,
+   4.94,
+   0.94
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.027392337464291,
+   "heave_lip": 0.02
+  },
+  "seed": 0,
+  "parcel_kg": 6.07,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "baseline",
+  "wall_s": 4.4
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 45.8,
+  "progress_m": 15.8,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 42.2,
+  "max_roll_deg": 4.3,
+  "parcel_peak_g": 3.27,
+  "parcel_p95_g": 1.32,
+  "energy_Wh": 2.651,
+  "parcel_final": [
+   9.97,
+   4.98,
+   0.94
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0023643249400513,
+   "heave_lip": 0.02
+  },
+  "seed": 1,
+  "parcel_kg": 3.56,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "baseline",
+  "wall_s": 4.3
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 45.9,
+  "progress_m": 15.8,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 41.9,
+  "max_roll_deg": 5.6,
+  "parcel_peak_g": 3.18,
+  "parcel_p95_g": 1.23,
+  "energy_Wh": 2.614,
+  "parcel_final": [
+   9.72,
+   4.96,
+   1.0
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.9523224268498633,
+   "heave_lip": 0.02
+  },
+  "seed": 2,
+  "parcel_kg": 5.0,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "baseline",
+  "wall_s": 4.5
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 45.5,
+  "progress_m": 15.79,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 42.0,
+  "max_roll_deg": 4.1,
+  "parcel_peak_g": 3.41,
+  "parcel_p95_g": 1.31,
+  "energy_Wh": 2.458,
+  "parcel_final": [
+   9.75,
+   4.96,
+   0.94
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.9171298334287249,
+   "heave_lip": 0.02
+  },
+  "seed": 3,
+  "parcel_kg": 2.47,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "baseline",
+  "wall_s": 4.4
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 45.4,
+  "progress_m": 15.79,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 42.0,
+  "max_roll_deg": 5.7,
+  "parcel_peak_g": 3.06,
+  "parcel_p95_g": 1.27,
+  "energy_Wh": 2.717,
+  "parcel_final": [
+   9.76,
+   4.96,
+   0.98
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0886112211144736,
+   "heave_lip": 0.02
+  },
+  "seed": 4,
+  "parcel_kg": 5.04,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "baseline",
+  "wall_s": 4.4
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 45.2,
+  "progress_m": 15.8,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 42.2,
+  "max_roll_deg": 7.2,
+  "parcel_peak_g": 3.39,
+  "parcel_p95_g": 1.32,
+  "energy_Wh": 2.63,
+  "parcel_final": [
+   9.76,
+   4.94,
+   0.94
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0610005847490762,
+   "heave_lip": 0.02
+  },
+  "seed": 5,
+  "parcel_kg": 2.27,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "baseline",
+  "wall_s": 4.2
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.3,
+  "progress_m": 14.63,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 60.4,
+  "max_roll_deg": 6.2,
+  "parcel_peak_g": 3.05,
+  "parcel_p95_g": 1.41,
+  "energy_Wh": 3.06,
+  "parcel_final": [
+   7.92,
+   5.04,
+   1.03
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.027392337464291,
+   "heave_lip": 0.02
+  },
+  "seed": 0,
+  "parcel_kg": 6.07,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "code_max",
+  "wall_s": 4.2
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 51.5,
+  "progress_m": 15.75,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 46.0,
+  "max_roll_deg": 6.5,
+  "parcel_peak_g": 3.27,
+  "parcel_p95_g": 1.39,
+  "energy_Wh": 3.011,
+  "parcel_final": [
+   9.76,
+   5.0,
+   1.04
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0023643249400513,
+   "heave_lip": 0.02
+  },
+  "seed": 1,
+  "parcel_kg": 3.56,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "code_max",
+  "wall_s": 4.7
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.1,
+  "progress_m": 14.64,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 60.7,
+  "max_roll_deg": 6.3,
+  "parcel_peak_g": 3.81,
+  "parcel_p95_g": 1.44,
+  "energy_Wh": 2.872,
+  "parcel_final": [
+   7.93,
+   5.0,
+   1.04
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.9523224268498633,
+   "heave_lip": 0.02
+  },
+  "seed": 2,
+  "parcel_kg": 5.0,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "code_max",
+  "wall_s": 4.0
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.5,
+  "progress_m": 14.63,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 51.3,
+  "max_roll_deg": 5.2,
+  "parcel_peak_g": 3.41,
+  "parcel_p95_g": 1.62,
+  "energy_Wh": 2.78,
+  "parcel_final": [
+   7.88,
+   5.09,
+   1.02
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.9171298334287249,
+   "heave_lip": 0.02
+  },
+  "seed": 3,
+  "parcel_kg": 2.47,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "code_max",
+  "wall_s": 4.2
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 49.4,
+  "progress_m": 15.75,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 46.0,
+  "max_roll_deg": 6.2,
+  "parcel_peak_g": 3.06,
+  "parcel_p95_g": 1.29,
+  "energy_Wh": 2.983,
+  "parcel_final": [
+   9.7,
+   4.95,
+   1.0
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0886112211144736,
+   "heave_lip": 0.02
+  },
+  "seed": 4,
+  "parcel_kg": 5.04,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "code_max",
+  "wall_s": 4.7
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 50.4,
+  "progress_m": 15.75,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 45.8,
+  "max_roll_deg": 5.9,
+  "parcel_peak_g": 3.39,
+  "parcel_p95_g": 1.37,
+  "energy_Wh": 2.954,
+  "parcel_final": [
+   9.7,
+   4.95,
+   1.0
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0610005847490762,
+   "heave_lip": 0.02
+  },
+  "seed": 5,
+  "parcel_kg": 2.27,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "code_max",
+  "wall_s": 4.6
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 40.1,
+  "progress_m": 14.13,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 9.5,
+  "max_roll_deg": 1.9,
+  "parcel_peak_g": 2.84,
+  "parcel_p95_g": 1.03,
+  "energy_Wh": 2.154,
+  "parcel_final": [
+   7.49,
+   5.24,
+   0.84
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.6164354024785746,
+   "heave_lip": 0.02
+  },
+  "seed": 0,
+  "parcel_kg": 6.07,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "wet",
+  "wall_s": 4.1
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 39.9,
+  "progress_m": 14.13,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 9.5,
+  "max_roll_deg": 2.1,
+  "parcel_peak_g": 3.35,
+  "parcel_p95_g": 1.18,
+  "energy_Wh": 2.075,
+  "parcel_final": [
+   7.45,
+   5.23,
+   0.84
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.6014185949640308,
+   "heave_lip": 0.02
+  },
+  "seed": 1,
+  "parcel_kg": 3.56,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "wet",
+  "wall_s": 4.1
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 39.3,
+  "progress_m": 14.07,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 9.5,
+  "max_roll_deg": 2.1,
+  "parcel_peak_g": 2.68,
+  "parcel_p95_g": 1.1,
+  "energy_Wh": 2.028,
+  "parcel_final": [
+   7.43,
+   5.3,
+   0.82
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.571393456109918,
+   "heave_lip": 0.02
+  },
+  "seed": 2,
+  "parcel_kg": 5.0,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "wet",
+  "wall_s": 4.3
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 39.1,
+  "progress_m": 14.07,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 9.5,
+  "max_roll_deg": 2.2,
+  "parcel_peak_g": 2.76,
+  "parcel_p95_g": 1.12,
+  "energy_Wh": 1.918,
+  "parcel_final": [
+   7.44,
+   5.27,
+   0.82
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.5502779000572349,
+   "heave_lip": 0.02
+  },
+  "seed": 3,
+  "parcel_kg": 2.47,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "wet",
+  "wall_s": 4.2
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 40.3,
+  "progress_m": 14.18,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 10.5,
+  "max_roll_deg": 2.1,
+  "parcel_peak_g": 2.64,
+  "parcel_p95_g": 1.18,
+  "energy_Wh": 2.171,
+  "parcel_final": [
+   7.54,
+   5.15,
+   0.86
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.6531667326686842,
+   "heave_lip": 0.02
+  },
+  "seed": 4,
+  "parcel_kg": 5.04,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "wet",
+  "wall_s": 4.1
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 40.6,
+  "progress_m": 14.17,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 10.5,
+  "max_roll_deg": 2.4,
+  "parcel_peak_g": 3.62,
+  "parcel_p95_g": 1.29,
+  "energy_Wh": 2.144,
+  "parcel_final": [
+   7.55,
+   5.13,
+   0.86
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.6366003508494457,
+   "heave_lip": 0.02
+  },
+  "seed": 5,
+  "parcel_kg": 2.27,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "wet",
+  "wall_s": 4.1
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 45.5,
+  "progress_m": 14.63,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 47.1,
+  "max_roll_deg": 5.3,
+  "parcel_peak_g": 2.87,
+  "parcel_p95_g": 1.2,
+  "energy_Wh": 2.973,
+  "parcel_final": [
+   7.88,
+   5.0,
+   1.05
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.215,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.027392337464291,
+   "heave_lip": 0.02
+  },
+  "seed": 0,
+  "parcel_kg": 6.07,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "tall_old",
+  "wall_s": 4.5
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.9,
+  "progress_m": 14.63,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 46.2,
+  "max_roll_deg": 5.5,
+  "parcel_peak_g": 4.15,
+  "parcel_p95_g": 1.32,
+  "energy_Wh": 2.837,
+  "parcel_final": [
+   7.78,
+   5.05,
+   1.05
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.215,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0023643249400513,
+   "heave_lip": 0.02
+  },
+  "seed": 1,
+  "parcel_kg": 3.56,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "tall_old",
+  "wall_s": 4.4
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 42.9,
+  "progress_m": 14.59,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 46.5,
+  "max_roll_deg": 5.4,
+  "parcel_peak_g": 3.18,
+  "parcel_p95_g": 1.23,
+  "energy_Wh": 2.755,
+  "parcel_final": [
+   7.91,
+   4.98,
+   1.05
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.215,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.9523224268498633,
+   "heave_lip": 0.02
+  },
+  "seed": 2,
+  "parcel_kg": 5.0,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "tall_old",
+  "wall_s": 4.1
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.5,
+  "progress_m": 14.59,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 46.3,
+  "max_roll_deg": 5.7,
+  "parcel_peak_g": 3.41,
+  "parcel_p95_g": 1.28,
+  "energy_Wh": 2.618,
+  "parcel_final": [
+   7.94,
+   5.0,
+   1.05
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.215,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 0.9171298334287249,
+   "heave_lip": 0.02
+  },
+  "seed": 3,
+  "parcel_kg": 2.47,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "tall_old",
+  "wall_s": 4.2
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.7,
+  "progress_m": 14.63,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 46.1,
+  "max_roll_deg": 5.2,
+  "parcel_peak_g": 3.06,
+  "parcel_p95_g": 1.27,
+  "energy_Wh": 2.872,
+  "parcel_final": [
+   7.95,
+   5.0,
+   1.05
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.215,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0886112211144736,
+   "heave_lip": 0.02
+  },
+  "seed": 4,
+  "parcel_kg": 5.04,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "tall_old",
+  "wall_s": 4.3
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.6,
+  "progress_m": 14.63,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 48.7,
+  "max_roll_deg": 5.4,
+  "parcel_peak_g": 3.39,
+  "parcel_p95_g": 1.37,
+  "energy_Wh": 2.902,
+  "parcel_final": [
+   7.98,
+   4.97,
+   1.08
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.215,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0610005847490762,
+   "heave_lip": 0.02
+  },
+  "seed": 5,
+  "parcel_kg": 2.27,
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "scenario": "tall_old",
+  "wall_s": 4.4
+ }
+]
