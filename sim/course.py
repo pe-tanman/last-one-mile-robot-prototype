@@ -12,6 +12,7 @@ import mujoco
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scene as S
 import robots as R
+import quadruped  # noqa: F401  registers quad_s / quad_m / quad_l in R.BUILDERS
 
 
 def build(design, course=None, robot_kw=None, seed=None):
@@ -46,6 +47,7 @@ def build(design, course=None, robot_kw=None, seed=None):
         act += [f'<position joint="flip{s}_j" kp="1500" kv="40" forcerange="-150 150" forcelimited="true" ctrlrange="-0.6 1.4"/>' for s in "LR"]
     act += ['<position joint="tray_j" kp="600" kv="30" forcerange="-150 150" forcelimited="true" ctrlrange="-0.75 1.2"/>',
             '<position joint="lid_j" kp="30" kv="2" forcerange="-20 20" forcelimited="true" ctrlrange="0 2"/>']
+    act += meta.extra.get("actuators", [])
     eq = meta.extra.get("equality", "")
     xml = f"""<mujoco model="{design}_house_course">
 <compiler angle="radian" autolimits="true"/>
@@ -266,7 +268,7 @@ def run(design, course=None, robot_kw=None, video=None, t_max=90.0, fps=30, size
     m = mujoco.MjModel.from_xml_string(xml)
     d = mujoco.MjData(m)
     mujoco.mj_forward(m, d)
-    ctl = Controller(m, d, meta, g, p, design)
+    ctl = meta.extra.get("controller", Controller)(m, d, meta, g, p, design)
     frames, renderer, cam = [], None, None
     if video:
         renderer = mujoco.Renderer(m, size[1], size[0])
