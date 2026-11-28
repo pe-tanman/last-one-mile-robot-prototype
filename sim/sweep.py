@@ -25,7 +25,7 @@ def _one(args):
     C.Controller.STAIR_FLIP = float(os.environ.get("STAIR_FLIP", 0.0))
     t0 = time.time()
     try:
-        res, _ = C.run(design, SCENARIOS[scen]["course"], {}, video=None, t_max=110, seed=seed)
+        res, _ = C.run(design, SCENARIOS[scen]["course"], {}, video=None, t_max=float(os.environ.get("TMAX", 110)), seed=seed)
     except Exception as e:  # keep the sweep going
         res = dict(design=design, success=False, failure=f"error: {e}")
     res["scenario"] = scen
@@ -42,7 +42,9 @@ if __name__ == "__main__":
     ap.add_argument("--procs", type=int, default=3)
     ap.add_argument("--seeds", type=int, default=0, help="0 = one nominal run per cell; N = N randomized runs per cell")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out"))
+    ap.add_argument("--tmax", type=float, default=110, help="sim seconds per mission (quadrupeds need ~160)")
     a = ap.parse_args()
+    os.environ["TMAX"] = str(a.tmax)
     seeds = [None] if a.seeds == 0 else list(range(a.seeds))
     jobs = [(d, s, k) for s in a.scenarios.split(",") for d in a.designs.split(",") for k in seeds]
     with Pool(a.procs) as pool:

@@ -106,6 +106,7 @@ def _sm(u):
 GAITS = dict(
     # left pair swings in [0, 0.38], right pair in [0.5, 0.88]; body shifts sideways in the 4-foot gaps
     crawl=dict(T=2.2, swing=0.16, offs=dict(HL=0.08, FL=0.26, HR=0.58, FR=0.76), sway=0.4, stride=1.1),
+    walk=dict(T=1.5, swing=0.16, offs=dict(HL=0.08, FL=0.26, HR=0.58, FR=0.76), sway=0.4, stride=1.4),
     trot=dict(T=0.5, swing=0.45, offs=dict(FL=0.0, HR=0.0, FR=0.5, HL=0.5), sway=0.0, stride=0.9),
 )
 
@@ -114,6 +115,7 @@ class QuadController:
     """Foothold-planning crawl/trot controller with the same interface course.run() expects."""
     KATT = 1.0            # attitude feedback gain (sign tested empirically)
     BELLY = 0.08          # min clearance between chassis bottom and terrain, m
+    TURN_IN_PLACE = 0.3   # rad heading error above which the robot stops and turns in place
     AHEAD = 0.06          # max body lead over the feet centroid, m
     LEAN = 0.25           # forward body shift per unit sin(pitch), in body heights
     SPLAY = 0.05          # feet placed this far outboard of the hips, m
@@ -250,19 +252,30 @@ class QuadController:
             if t > 1.2:
                 self.phase, self.t_phase = "drive", t
         elif self.phase == "drive":
-            want = "crawl" if (on_steps or self.gait_mode == "crawl") and self.gait_mode != "trot" else "trot"
+            tgt = self.point_at(self.s_des + 0.6)
+            herr = math.atan2(tgt[1] - self.base_xy[1], tgt[0] - self.base_xy[0]) - self.yaw_des
+            herr = (herr + math.pi) % (2 * math.pi) - math.pi
+            turning = abs(herr) > self.TURN_IN_PLACE
+            # corner ahead: path heading 1.5 m ahead differs from the current one
+            a0, a1, a2 = (self.point_at(self.s_des + k) for k in (0.0, 0.3, 1.5))
+            h0 = math.atan2(a1[1] - a0[1], a1[0] - a0[0]); h1 = math.atan2(a2[1] - a1[1], a2[0] - a1[0])
+            turning = turning or abs((h1 - h0 + math.pi) % (2 * math.pi) - math.pi) > 0.15 or abs(herr) > 0.1
+            if self.gait_mode in ("crawl", "trot", "walk"):
+                want = "crawl" if ((on_steps or turning) and self.gait_mode == "walk") else self.gait_mode
+            else:                                   # auto: slow crawl on steps/curbs/turns, fast walk on flat
+                want = "crawl" if (on_steps or turning) else "walk"
             G = GAITS[self.gait]
-            if want != self.gait and not any(lg["swing"] for lg in self.legs):
+            phi0 = (self.gait_t / GAITS[self.gait]["T"]) % 1.0
+            at_null = min(abs(phi0 - 0.5), abs(phi0 - 1.0), phi0) < 0.04   # sway ~0 here
+            if (want != self.gait and not any(lg["swing"] for lg in self.legs)
+                    and (at_null or "trot" in (want, self.gait))):
                 self.gait = want
-                self.gait_t = 0.0
+                self.gait_t = (round(phi0 * 2) / 2 % 1.0) * GAITS[want]["T"]     # keep the gait phase
                 for lg in self.legs:
                     lg["cyc"] = -1
                 G = GAITS[self.gait]
             v = G["stride"] * self.L / G["T"]
-            tgt = self.point_at(self.s_des + 0.6)
-            herr = math.atan2(tgt[1] - self.base_xy[1], tgt[0] - self.base_xy[0]) - self.yaw_des
-            herr = (herr + math.pi) % (2 * math.pi) - math.pi
-            wmax = 0.2 if self.gait == "crawl" else 0.5
+            wmax = dict(crawl=0.2, walk=0.3).get(self.gait, 0.5)
             self.yaw_des += float(np.clip(1.5 * herr, -wmax, wmax)) * dt
             v *= max(0.2, math.cos(herr)) ** 2
             # body follows the feet: hold the body while it is ahead of the feet centroid
