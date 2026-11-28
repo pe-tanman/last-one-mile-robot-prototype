@@ -8,17 +8,35 @@ import numpy as np, mujoco, trimesh
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import robots as R
+import quadruped as Q
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 NAMES = dict(tracker="A. Tracker: rubber tracks + front flippers",
              tristar="B. Tri-Star: four tumbling wheel clusters",
-             rocker="C. Rocker: six hub-motor wheels on a rocker-bogie")
+             rocker="C. Rocker: six hub-motor wheels on a rocker-bogie",
+             quad_s="D-S. Quadruped, small: 0.22 m thigh/shin",
+             quad_m="D-M. Quadruped, medium: 0.30 m thigh/shin",
+             quad_l="D-L. Quadruped, large: 0.38 m thigh/shin")
+
+
+def standing_pose(meta):
+    """Joint angles for a quadruped standing at its nominal walking height, feet under the hips."""
+    e = meta.extra
+    c = Q.QuadController.__new__(Q.QuadController); c.L = e["leg"]
+    a, q1, q2 = c.ik(np.array([0.0, 0.0, -e["h_nom"] + e["foot_r"] * 0]))
+    pose = {}
+    for nm, _, _ in Q.LEGS:
+        pose.update({f"{nm}_abd": a, f"{nm}_hip": q1, f"{nm}_knee": q2})
+    return pose
 
 
 def studio_model(design, pose=None):
     rxml, meta = R.BUILDERS[design]()
     bx, bz = meta.extra["bay"]
     z0 = meta.spawn_z
+    if "leg" in meta.extra:                          # quadruped: stand at walking height
+        z0 = meta.extra["h_nom"] + meta.extra["foot_r"]
+        pose = pose or standing_pose(meta)
     pkg = R.package_xml((bx - 0.03, 0, z0 + bz + 0.11))
     xml = f"""<mujoco><compiler angle="radian" autolimits="true"/>
 <visual><global offwidth="1600" offheight="1200"/><quality shadowsize="4096"/><headlight ambient="0.45 0.45 0.45" diffuse="0.45 0.45 0.45"/></visual>

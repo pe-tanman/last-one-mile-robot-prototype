@@ -238,6 +238,7 @@ class QuadController:
             self.base_xy = pos[:2].copy()
             self.yaw_des, self.pitch_des, self.z_des = yaw, 0.0, pos[2]
             self.s_des, _ = self.progress(pos[:2])
+            self.base_off = pos[:2] - self.point_at(self.s_des)      # start off the path: blend onto it
         dt = max(t - self.t_last, 0.0)
         self.t_last = t
         s, lat = self.progress(pos[:2])
@@ -284,7 +285,8 @@ class QuadController:
             ahead = float(np.dot(self.base_xy - feet, f))
             v_body = v * float(np.clip((self.AHEAD - ahead) / 0.04, 0.0, 1.0))
             self.s_des = min(self.s_des + v_body * dt, s + 0.15)
-            self.base_xy = self.point_at(self.s_des)
+            self.base_off = self.base_off * math.exp(-dt / 3.0)
+            self.base_xy = self.point_at(self.s_des) + self.base_off
             self.gait_t += dt
             if pos[0] > self.stop_x and pos[2] > self.g["porch_z"] and abs(pos[1] - self.g["porch_y"]) < 0.6:
                 self.want_stop = True

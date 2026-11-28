@@ -39,5 +39,50 @@
    "bay_z": 0.2,
    "battery_x": 0.12
   }
+ },
+ "quad_s": {
+  "length_m": 0.799,
+  "width_m": 0.384,
+  "height_m": 0.786,
+  "mass_with_parcel_kg": 27.3,
+  "params": {
+   "leg": 0.22,
+   "hip_x": 0.25,
+   "hip_y": 0.13,
+   "mass_body": 8.0,
+   "battery": 4.0,
+   "h_frac": 0.72,
+   "gait": "auto"
+  }
+ },
+ "quad_m": {
+  "length_m": 1.018,
+  "width_m": 0.39,
+  "height_m": 0.902,
+  "mass_with_parcel_kg": 34.8,
+  "params": {
+   "leg": 0.3,
+   "hip_x": 0.33,
+   "hip_y": 0.15,
+   "mass_body": 12.0,
+   "battery": 6.0,
+   "h_frac": 0.72,
+   "gait": "auto"
+  }
+ },
+ "quad_l": {
+  "length_m": 1.218,
+  "width_m": 0.43,
+  "height_m": 1.017,
+  "mass_with_parcel_kg": 42.4,
+  "params": {
+   "leg": 0.38,
+   "hip_x": 0.4,
+   "hip_y": 0.17,
+   "mass_body": 16.0,
+   "battery": 8.0,
+   "h_frac": 0.72,
+   "gait": "auto"
+  }
  }
 }

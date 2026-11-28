@@ -10,11 +10,15 @@ OUT = os.path.join(HERE, "..", "out", "blender")
 os.makedirs(OUT, exist_ok=True)
 dims = json.load(open(os.path.join(MODELS, "dimensions.json")))
 LABEL = {"tracker": "A. Tracker (tracks + flippers)", "tristar": "B. Tri-Star (tumbling wheels)",
-         "rocker": "C. Rocker-bogie (6 wheels)"}
+         "rocker": "C. Rocker-bogie (6 wheels)", "quad_s": "D-S. Quadruped small",
+         "quad_m": "D-M. Quadruped medium", "quad_l": "D-L. Quadruped large"}
+# (design, x, y): wheeled/tracked concepts in the back row, quadrupeds in front
+LAYOUT = [("tracker", -1.7, 1.0), ("tristar", 0.0, 1.0), ("rocker", 1.7, 1.0),
+          ("quad_s", -1.7, -1.0), ("quad_m", 0.0, -1.0), ("quad_l", 1.7, -1.0)]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-for i, name in enumerate(["tracker", "tristar", "rocker"]):
+for name, gx, gy in LAYOUT:
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=os.path.join(MODELS, f"{name}.glb"))
     new = [o for o in bpy.data.objects if o not in before]
@@ -26,24 +30,24 @@ for i, name in enumerate(["tracker", "tristar", "rocker"]):
     pts = [o.matrix_world @ Vector(c) for o in new if o.type == "MESH" for c in o.bound_box]
     mn = Vector([min(p[k] for p in pts) for k in range(3)]); mx = Vector([max(p[k] for p in pts) for k in range(3)])
     ctr = (mn + mx) / 2
-    root.location = Vector(((i - 1) * 1.6 - ctr.x, -ctr.y, -mn.z))
+    root.location = Vector((gx - ctr.x, gy - ctr.y, -mn.z))
     bpy.context.view_layer.update()
     d = dims[name]
-    bpy.ops.object.text_add(location=((i - 1) * 1.6, -0.85, 0.002))
+    bpy.ops.object.text_add(location=(gx, gy - 0.75, 0.002))
     t = bpy.context.object; t.name = f"label_{name}"
     t.data.body = f"{LABEL[name]}\n{d['length_m']:.2f} x {d['width_m']:.2f} x {d['height_m']:.2f} m, {d['mass_with_parcel_kg']} kg"
     t.data.size = 0.085; t.data.align_x = "CENTER"
     m = bpy.data.materials.new("label"); m.use_nodes = True
     m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.02, 0.02, 0.02, 1); t.data.materials.append(m)
 
-bpy.ops.mesh.primitive_plane_add(size=12)
+bpy.ops.mesh.primitive_plane_add(size=16)
 g = bpy.context.object; g.name = "ground"
 gm = bpy.data.materials.new("concrete"); gm.use_nodes = True
 gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.75, 0.74, 0.71, 1)
 g.data.materials.append(gm)
 
 cam_data = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_data); sc.collection.objects.link(cam)
-cam.location = (2.6, -4.6, 2.6)
+cam.location = (3.4, -6.4, 3.6)
 cam.rotation_euler = (Vector((0, 0, 0.3)) - cam.location).to_track_quat("-Z", "Y").to_euler()
 cam_data.lens = 38; sc.camera = cam
 sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sun.data.energy = 3.5
