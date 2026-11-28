@@ -81,6 +81,7 @@ class Controller:
     V_FLAT, V_STEPS = 1.0, 0.30
     SPIDER_RATE = 1.8      # rad/s cluster tumble rate on steps
     FLIP_ANGLE = 0.5       # rad, flipper tip-up while driving
+    STAIR_FLIP = 0.0       # rad, tracker flipper target mid-staircase (negative = press down on the step noses)
 
     def __init__(self, m, d, meta, g, p, design):
         self.m, self.d, self.meta, self.g, self.p, self.design = m, d, meta, g, p, design
@@ -244,7 +245,7 @@ class Controller:
                 fx = pos[0] + 0.36 * math.cos(pitch_up) * c_
                 fy = pos[1] + 0.36 * math.cos(pitch_up) * s_
                 crest = self.terrain(fx + 0.25 * c_, fy + 0.25 * s_) - self.terrain(fx, fy) < 0.05
-                tgt = -0.65 if crest else 0.0              # at the crest, push down on the porch to pull over
+                tgt = -0.65 if crest else self.STAIR_FLIP             # at the crest, push down on the porch to pull over
             for qa, da, a in self.flips:
                 d.ctrl[a] = tgt
         qa, da, a = self.tray
@@ -381,6 +382,7 @@ if __name__ == "__main__":
     ap.add_argument("--tmax", type=float, default=90)
     ap.add_argument("--robot", default="{}", help='JSON robot params, e.g. \'{"wheel_r":0.14}\'')
     ap.add_argument("--log", action="store_true")
+    ap.add_argument("--stair-flip", type=float, help="tracker flipper angle on the stairs (rad), e.g. -0.3")
     a = ap.parse_args()
     course = {}
     if a.riser: course["riser"] = a.riser
@@ -389,6 +391,7 @@ if __name__ == "__main__":
     if a.no_curb_cut: course["curb_cut"] = False
     if a.friction: course["friction"] = a.friction
     if a.heave is not None: course["heave_lip"] = a.heave
+    if a.stair_flip is not None: Controller.STAIR_FLIP = a.stair_flip
     res, log = run(a.design, course, json.loads(a.robot), video=a.video, t_max=a.tmax)
     if a.log:
         for row in log: print(row)

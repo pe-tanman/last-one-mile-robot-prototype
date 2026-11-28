@@ -22,6 +22,7 @@ SCENARIOS = {
 def _one(args):
     design, scen, seed = args
     import course as C
+    C.Controller.STAIR_FLIP = float(os.environ.get("STAIR_FLIP", 0.0))
     t0 = time.time()
     try:
         res, _ = C.run(design, SCENARIOS[scen]["course"], {}, video=None, t_max=110, seed=seed)
