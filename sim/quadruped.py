@@ -24,14 +24,14 @@ LEG_ORANGE = "0.95 0.55 0.12 1"
 
 
 def quad(name="quad", friction=1.0, leg=0.30, hip_x=0.33, hip_y=0.15, body_h=0.07, mass_body=12.0,
-         battery=6.0, h_frac=0.72, tray_len=0.52, bay_x=0.0, foot_r=0.025, gait="auto"):
+         battery=6.0, h_frac=0.72, tray_len=0.52, bay_x=0.08, foot_r=0.025, gait="auto"):
     L = leg
     bl = hip_x + 0.08                       # body half length
     bw = hip_y - 0.04                       # body half width (hips sit just outside)
     bay_z = body_h + 0.13
     meta = Meta(name, params=dict(leg=leg, hip_x=hip_x, hip_y=hip_y, mass_body=mass_body, battery=battery,
                                   h_frac=h_frac, gait=gait))
-    tau = round(420 * L)                    # joint torque limit, N m (scales with leg length)
+    tau = round(520 * L)                    # joint torque limit, N m (scales with leg length)
     kp, kv = round(5500 * L), round(110 * L, 1)
     m_th, m_sh = round(3.5 * L, 2), round(1.2 * L, 2)
     parts = [
@@ -57,12 +57,12 @@ def quad(name="quad", friction=1.0, leg=0.30, hip_x=0.33, hip_y=0.15, body_h=0.0
         for j in ("abd", "hip", "knee"):
             act.append(f'<position joint="{nm}_{j}" kp="{kp}" kv="{kv}" forcerange="-{tau} {tau}" forcelimited="true"/>')
     parts.append(cargo_module(bay_x, bay_z, length=tray_len, post_from=body_h))
-    meta.front_extent = bl + 0.03
+    meta.front_extent = bl + 0.25          # leave room in front for the parcel to drop
     meta.rear_extent = bl + 0.03
     meta.half_width = hip_y + 0.05
     meta.spawn_z = 2 * L + foot_r + 0.005          # legs straight; the controller crouches first
     meta.extra = dict(bay=(bay_x, bay_z), actuators=act, controller=QuadController, leg=L, hip_x=hip_x,
-                      hip_y=hip_y, foot_r=foot_r, h_nom=h_frac * 2 * L, gait=gait)
+                      hip_y=hip_y, foot_r=foot_r, h_nom=h_frac * 2 * L, gait=gait, body_h=body_h)
     return "\n".join(parts), meta
 
 
@@ -113,6 +113,9 @@ GAITS = dict(
 class QuadController:
     """Foothold-planning crawl/trot controller with the same interface course.run() expects."""
     KATT = 1.0            # attitude feedback gain (sign tested empirically)
+    BELLY = 0.08          # min clearance between chassis bottom and terrain, m
+    AHEAD = 0.06          # max body lead over the feet centroid, m
+    LEAN = 0.25           # forward body shift per unit sin(pitch), in body heights
     SPLAY = 0.05          # feet placed this far outboard of the hips, m
     CLEAR = 0.07          # swing clearance over the highest terrain under the swing path, m
 
@@ -120,6 +123,7 @@ class QuadController:
         self.m, self.d, self.meta, self.g, self.p, self.design = m, d, meta, g, p, design
         e = meta.extra
         self.L, self.hx, self.hy, self.fr, self.h_nom = e["leg"], e["hip_x"], e["hip_y"], e["foot_r"], e["h_nom"]
+        self.body_h = e["body_h"]
         self.gait_mode = e.get("gait", "auto")
         self.path = np.array(g["path"], float)
         self.seglen = np.linalg.norm(np.diff(self.path, axis=0), axis=1)
@@ -180,7 +184,7 @@ class QuadController:
 
     def flat(self, xy, f):
         n = np.array([-f[1], f[0]])
-        zs = [self.terrain(*(xy + k * f)) for k in (-0.055, -0.03, 0.0, 0.03, 0.055)]
+        zs = [self.terrain(*(xy + k * f)) for k in (-0.06, -0.03, 0.0, 0.04, 0.08, 0.11)]
         zs += [self.terrain(*(xy + k * n)) for k in (-0.05, 0.05)]
         return max(zs) - min(zs) < 0.012
 
@@ -190,7 +194,7 @@ class QuadController:
         fb = np.clip(0.12 * (vel - v_des * f), -0.08, 0.08) if self.gait == "trot" else 0.0
         splay = np.array([0.0, math.copysign(self.SPLAY, leg["hip"][1]), 0.0])     # feet a bit outboard
         xy = self.base_xy + f * lead + (_rz(self.yaw_des) @ (leg["hip"] + splay))[:2] + fb
-        for dl in (0.0, -0.04, 0.04, -0.08, 0.08, -0.12, 0.12, -0.16):
+        for dl in (0.0, -0.03, 0.03, -0.06, 0.06, -0.09, 0.09, -0.12, 0.12, -0.15):
             if self.flat(xy + dl * f, f):
                 xy = xy + dl * f
                 break
@@ -261,7 +265,12 @@ class QuadController:
             wmax = 0.2 if self.gait == "crawl" else 0.5
             self.yaw_des += float(np.clip(1.5 * herr, -wmax, wmax)) * dt
             v *= max(0.2, math.cos(herr)) ** 2
-            self.s_des = min(self.s_des + v * dt, s + 0.15)
+            # body follows the feet: hold the body while it is ahead of the feet centroid
+            f = np.array([math.cos(self.yaw_des), math.sin(self.yaw_des)])
+            feet = np.mean([(lg["p1"] if lg["swing"] else lg["P"])[:2] for lg in self.legs], axis=0)
+            ahead = float(np.dot(self.base_xy - feet, f))
+            v_body = v * float(np.clip((self.AHEAD - ahead) / 0.04, 0.0, 1.0))
+            self.s_des = min(self.s_des + v_body * dt, s + 0.15)
             self.base_xy = self.point_at(self.s_des)
             self.gait_t += dt
             if pos[0] > self.stop_x and pos[2] > self.g["porch_z"] and abs(pos[1] - self.g["porch_y"]) < 0.6:
@@ -318,9 +327,26 @@ class QuadController:
         k = min(1.0, dt / 0.3)
         gf = np.mean([self.ground_of(lg) for lg in self.legs if lg["front"]])
         gh = np.mean([self.ground_of(lg) for lg in self.legs if not lg["front"]])
-        pitch_goal = float(np.clip(math.atan2(gf - gh, 2 * self.hx), -0.6, 0.6)) + pitch_bias
+        pitch_goal = math.atan2(gf - gh, 2 * self.hx)
+        if self.phase == "drive":
+            # terrain slope under and just ahead of the body (least-squares line through the profile):
+            # on stairs this follows the flight angle before the feet are spread over it
+            f = np.array([math.cos(self.yaw_des), math.sin(self.yaw_des)])
+            ks = np.linspace(-self.hx - 0.1, self.hx + 0.3, 13)
+            zs = np.array([self.terrain(*(self.base_xy + kk * f)) for kk in ks])
+            slope = float(np.polyfit(ks, zs, 1)[0])
+            pitch_goal = max(pitch_goal, math.atan(slope)) if slope > 0 else min(pitch_goal, math.atan(slope))
+        pitch_goal = float(np.clip(pitch_goal, -0.65, 0.65)) + pitch_bias
         self.pitch_des += (pitch_goal - self.pitch_des) * k
-        self.z_des += ((gf + gh) / 2 + h_goal - self.z_des) * (min(1.0, dt / 0.6) if self.phase == "settle" else k)
+        z_goal = (gf + gh) / 2 + h_goal
+        if self.phase == "drive":
+            # belly clearance: the chassis must clear every step nose under it at the commanded pitch
+            f = np.array([math.cos(self.yaw_des), math.sin(self.yaw_des)])
+            tp = math.tan(self.pitch_des)
+            for kk in np.linspace(-self.hx - 0.08, self.hx + 0.08, 11):
+                zt = self.terrain(*(self.base_xy + kk * f))
+                z_goal = max(z_goal, zt - kk * tp + self.body_h + self.BELLY)
+        self.z_des += (z_goal - self.z_des) * (min(1.0, dt / 0.6) if self.phase == "settle" else k)
         if self.phase != "settle":
             self.zi = float(np.clip(self.zi + 1.0 * (self.z_des - pos[2]) * dt, -0.05, 0.05))
         sway = 0.0
@@ -328,8 +354,12 @@ class QuadController:
             # smooth sinusoidal sway (peak lateral accel ~0.9 m/s^2): over the right feet while the
             # left legs swing (phi ~0.25), over the left feet while the right legs swing (phi ~0.75)
             sway = -G["sway"] * self.hy * math.sin(2 * math.pi * phi)
-        Rz = _rz(self.yaw_des)
-        c = np.array([*(self.base_xy + (Rz @ np.array([0, sway, 0]))[:2]), self.z_des + self.zi])
+        e_y = (self.yaw_des - yaw + math.pi) % (2 * math.pi) - math.pi
+        self.yi = float(np.clip(getattr(self, "yi", 0.0) + 1.5 * e_y * dt, -0.2, 0.2))
+        Rz = _rz(self.yaw_des + 0.8 * e_y + self.yi)
+        # lean forward on slopes: the cargo bay puts the COM high, so pitching up moves it back
+        lean = self.LEAN * self.h_nom * math.sin(max(self.pitch_des, 0.0))
+        c = np.array([*(self.base_xy + (Rz @ np.array([lean, sway, 0]))[:2]), self.z_des + self.zi])
         # attitude feedback: lean the commanded body against the measured roll/pitch error (PI)
         e_r, e_p = -roll, self.pitch_des - pitch_up
         self.ri = float(np.clip(getattr(self, "ri", 0.0) + 2.0 * e_r * dt, -0.15, 0.15))
