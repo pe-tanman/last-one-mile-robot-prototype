@@ -1,0 +1,229 @@
+[
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.2,
+  "progress_m": 14.58,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 40.2,
+  "max_roll_deg": 2.8,
+  "parcel_peak_g": 2.99,
+  "parcel_p95_g": 1.24,
+  "energy_Wh": 2.967,
+  "parcel_final": [
+   7.83,
+   5.08,
+   1.01
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0,
+   "heave_lip": 0.02
+  },
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "label": "E1 diag tracker code_max",
+  "overrides": {
+   "wheel_torque": null,
+   "pkg_mass": null
+  }
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 43.1,
+  "progress_m": 14.57,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 40.3,
+  "max_roll_deg": 3.5,
+  "parcel_peak_g": 2.99,
+  "parcel_p95_g": 1.24,
+  "energy_Wh": 3.035,
+  "parcel_final": [
+   7.83,
+   5.09,
+   1.01
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0,
+   "heave_lip": 0.02
+  },
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "label": "E2 tracker code_max, stair flipper +0.3 rad",
+  "overrides": {
+   "wheel_torque": null,
+   "pkg_mass": null
+  }
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 58.3,
+  "progress_m": 15.75,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 46.3,
+  "max_roll_deg": 6.6,
+  "parcel_peak_g": 2.99,
+  "parcel_p95_g": 1.3,
+  "energy_Wh": 3.388,
+  "parcel_final": [
+   9.72,
+   4.96,
+   1.0
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.197,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0,
+   "heave_lip": 0.02
+  },
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "label": "E3 tracker code_max, stair flipper -0.3 rad (press down)",
+  "overrides": {
+   "wheel_torque": null,
+   "pkg_mass": null
+  }
+ },
+ {
+  "design": "tracker",
+  "success": true,
+  "delivered_on_porch": true,
+  "failure": null,
+  "time_s": 45.9,
+  "progress_m": 15.8,
+  "path_len_m": 16.26,
+  "max_pitch_deg": 42.0,
+  "max_roll_deg": 4.3,
+  "parcel_peak_g": 2.99,
+  "parcel_p95_g": 1.3,
+  "energy_Wh": 2.72,
+  "parcel_final": [
+   9.73,
+   4.96,
+   1.0
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.18,
+   "tread": 0.28,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0,
+   "heave_lip": 0.02
+  },
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "label": "E4 tracker baseline regression, stair flipper -0.3",
+  "overrides": {
+   "wheel_torque": null,
+   "pkg_mass": null
+  }
+ },
+ {
+  "design": "tracker",
+  "success": false,
+  "delivered_on_porch": false,
+  "failure": "stuck",
+  "time_s": 45.2,
+  "progress_m": 14.63,
+  "path_len_m": 16.21,
+  "max_pitch_deg": 47.9,
+  "max_roll_deg": 5.3,
+  "parcel_peak_g": 4.43,
+  "parcel_p95_g": 1.24,
+  "energy_Wh": 2.923,
+  "parcel_final": [
+   7.87,
+   5.02,
+   1.05
+  ],
+  "robot_mass_kg": 37.8,
+  "course": {
+   "riser": 0.215,
+   "tread": 0.254,
+   "n_steps": 3,
+   "curb_cut": true,
+   "friction": 1.0,
+   "heave_lip": 0.02
+  },
+  "robot_params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  },
+  "label": "E5 tracker tall_old, stair flipper -0.3",
+  "overrides": {
+   "wheel_torque": null,
+   "pkg_mass": null
+  }
+ },
+ {
+  "mode": "descent",
+  "design": "tracker",
+  "success": true,
+  "failure": null,
+  "time_s": 7.5,
+  "max_pitch_deg": 47.7,
+  "max_roll_deg": 0.3,
+  "body_peak_accel_g": 2.81,
+  "final_pos": [
+   7.1,
+   5.0,
+   0.46
+  ],
+  "course": {},
+  "robot": {},
+  "label": "E6 tracker descent, baseline 7in steps",
+  "overrides": {
+   "wheel_torque": null,
+   "pkg_mass": null
+  }
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "tracker": {
+  "length_m": 1.146,
+  "width_m": 0.61,
+  "height_m": 0.631,
+  "mass_with_parcel_kg": 44.3,
+  "params": {
+   "flipper_len": 0.31,
+   "track_r": 0.06,
+   "n_track": 18,
+   "battery_x": 0.1,
+   "bay_x": 0.1,
+   "bay_z": 0.22
+  }
+ },
+ "tristar": {
+  "length_m": 1.279,
+  "width_m": 0.56,
+  "height_m": 0.655,
+  "mass_with_parcel_kg": 43.3,
+  "params": {
+   "arm": 0.19,
+   "wheel_r": 0.075,
+   "hub_x": 0.4,
+   "bay_x": 0.1,
+   "bay_z": 0.24,
+   "battery_x": 0.12
+  }
+ },
+ "rocker": {
+  "length_m": 1.08,
+  "width_m": 0.574,
+  "height_m": 0.715,
+  "mass_with_parcel_kg": 44.3,
+  "params": {
+   "wheel_r": 0.12,
+   "spacing": 0.42,
+   "bay_x": 0.1,
+   "bay_z": 0.2,
+   "battery_x": 0.12
+  }
+ }
+}
