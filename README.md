@@ -18,11 +18,13 @@ reliable yet on code-limit (7.75 in) or wet steps.
 6. [Roadmap and competition](docs/06-roadmap-and-competition.md): recommendation, v0 prototype, 12-month plan, RIVR/Amazon
 7. [Independent evaluation](out/evaluation.md): the separate evaluator's full report
 8. [Quadruped concepts](docs/07-quadrupeds.md): three leg sizes, gait controller, 63 randomized runs
+9. [In-van loading system](docs/08-van-loader.md): shelves, ceiling gantry with suction pad, slide-out lift; 1,680 simulated loads
 
 ## Folders
 - `sim/scene.py`   parametric house course (curb, driveway apron, sidewalk, 5% driveway, walkway with a heaved slab, porch steps, porch, door mat)
 - `sim/robots.py`  the three robots as parametric MJCF: `tracker` (tracks + flippers), `tristar` (tumbling tri-star clusters), `rocker` (6-wheel rocker-bogie)
 - `sim/quadruped.py`  four-legged robots `quad_s` / `quad_m` / `quad_l` + crawl/walk foothold controller
+- `sim/loader.py`  in-van loading system (gantry + suction + slide-out lift), `loader_sweep.py` Monte Carlo, `export_loader.py` 3D models, `blender_loader.py` renders
 - `sim/blender_showcase.py`  Blender lineup of all robots (`pip install bpy`), writes `out/blender/`
 - `sim/course.py`  builds a model, runs the mission (path following, step handling, door drop), scores it, optional MP4
 - `sim/sweep.py`   all designs x 7 scenarios (code-max steps, no curb cut, wet, heave...)
