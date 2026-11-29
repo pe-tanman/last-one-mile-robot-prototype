@@ -102,13 +102,17 @@ def module_xml(gate_q=0.0):
     gl = M["gate_len"]
     g.append(f'<body name="gate" pos="{M["in_x0"]:.3f} 0 {M["floor"]:.3f}">'
              f'<joint name="gate_j" type="hinge" axis="0 1 0" range="-2.4 0.05" damping="0.6" armature="0.01" ref="0"/>'
-             f'<geom name="gate_plate" type="box" pos="-0.006 0 {gl / 2:.3f}" size="0.006 {M["in_hw"]:.3f} {gl / 2:.3f}" rgba="0.93 0.55 0.12 1" mass="0.14" friction="0.25 0.005 0.0001" priority="1" {MODC}/>'
+             f'<geom name="gate_plate" type="box" pos="-0.006 0 {gl / 2:.3f}" size="0.006 {M["in_hw"]:.3f} {gl / 2:.3f}" rgba="0.93 0.55 0.12 1" mass="0.14" friction="0.2 0.005 0.0001" priority="1" {MODC}/>'
              f'<geom type="box" pos="0.012 {M["in_hw"] - 0.006:.3f} {gl / 2:.3f}" size="0.012 0.004 {gl / 2:.3f}" rgba="0.2 0.2 0.22 1" mass="0.02" {MODC}/>'
              f'<geom type="box" pos="0.012 {-M["in_hw"] + 0.006:.3f} {gl / 2:.3f}" size="0.012 0.004 {gl / 2:.3f}" rgba="0.2 0.2 0.22 1" mass="0.02" {MODC}/>'
+             # three powered rollers in the gate, flush with its inner face: driven with the belt (in to load, out to deliver)
+             + "".join(f'<body name="gr{k}" pos="-0.010 0 {gz:.3f}"><joint name="gr{k}_j" type="hinge" axis="0 1 0" damping="0.01" armature="0.002"/>'
+                       f'<geom type="cylinder" size="0.012 {M["in_hw"] - 0.015:.3f}" zaxis="0 1 0" mass="0.04" rgba="0.12 0.12 0.13 1" friction="0.9 0.005 0.0001" priority="1" {MODC}/></body>'
+                       for k, gz in enumerate((0.045, 0.100, 0.155))) +
              # telescoping ramp extension, stored behind the gate plate, slides out along the gate
              f'<body name="ramp_ext" pos="-0.018 0 0.012">'
              f'<joint name="ext_j" type="slide" axis="0 0 1" range="0 {M["ext_len"]:.3f}" damping="2" armature="0.01"/>'
-             f'<geom name="ext_plate" type="box" pos="0 0 {(gl - 0.024) / 2:.3f}" size="0.005 {M["in_hw"] - 0.012:.3f} {(gl - 0.024) / 2:.3f}" rgba="0.25 0.26 0.28 1" mass="0.08" friction="0.25 0.005 0.0001" priority="1" {MODC}/>'
+             f'<geom name="ext_plate" type="box" pos="0 0 {(gl - 0.024) / 2:.3f}" size="0.005 {M["in_hw"] - 0.012:.3f} {(gl - 0.024) / 2:.3f}" rgba="0.25 0.26 0.28 1" mass="0.08" friction="0.2 0.005 0.0001" priority="1" {MODC}/>'
              f'<geom name="ext_tip" type="capsule" fromto="0 {-M["in_hw"] + 0.015:.3f} {gl - 0.024:.3f} 0 {M["in_hw"] - 0.015:.3f} {gl - 0.024:.3f}" size="0.007" rgba="0.08 0.08 0.09 1" mass="0.01" friction="0.9 0.005 0.0001" {MODC}/>'
              f'</body>'
              f'</body>')
@@ -132,6 +136,8 @@ def robot_actuators():
     acts.append('<position name="ext" joint="ext_j" kp="300" kv="15" forcerange="-15 15" forcelimited="true"/>')
     for k in range(MOD["n_rollers"]):
         acts.append(f'<velocity name="belt{k}" joint="belt{k}_j" kv="0.4" forcerange="-1.5 1.5" forcelimited="true"/>')
+    for k in range(3):
+        acts.append(f'<velocity name="gr{k}" joint="gr{k}_j" kv="0.2" forcerange="-1.0 1.0" forcelimited="true"/>')
     return "\n".join(acts)
 
 
@@ -291,6 +297,8 @@ def set_belt(sim, v):
     """Belt surface speed in m/s (+ = inward toward the front, - = out through the gate)."""
     for k in range(MOD["n_rollers"]):
         sim.d.ctrl[sim.m.actuator(f"belt{k}").id] = v / MOD["roller_r"]
+    for k in range(3):                       # gate rollers: + spins the inner surface toward the hinge (inward)
+        sim.d.ctrl[sim.m.actuator(f"gr{k}").id] = v / 0.012
 
 
 def dropoff(seed=0, video=None, crouch_h=0.17, crouch_pitch=math.radians(6), slide_deg=20, belt_v=0.12,

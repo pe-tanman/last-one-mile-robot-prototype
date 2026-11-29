@@ -24,13 +24,15 @@ VAN_L, VAN_HW, VAN_H = 3.30, 0.875, 1.90
 STAND_H = 0.27
 DOCK_H = 0.22                                           # trunk height when sitting on the docking cradle
 TRUNK_HZ = 0.057                                        # Go2 trunk collision box half height
-CZ = FLOOR + DOCK_H + G.MOD["floor"] + 0.004            # roller tops = docked robot's cargo floor + 4 mm
+BRIDGE_DROP = 0.11                                      # conveyor sits this much above the robot's cargo floor
+GATE_LOAD = G.GATE["bridge"] + math.radians(22)        # gate tilted 22 deg up while loading: leveler (skate wheels) + gate = gravity slide
+CZ = FLOOR + DOCK_H + G.MOD["floor"] + BRIDGE_DROP      # roller tops
 LANE_Y, LANE_HW = 0.62, 0.20                            # lane center |y| and half width between guides
 LANE_X0, LANE_X1 = 0.15, 2.70
 R_ROLL, PITCH = 0.024, 0.075
 TAB_X0, TAB_X1 = 2.72, 3.16                             # cross-transfer table
 BASE_X = 3.75                                          # robot trunk x when docked: fully on the lift (hind knees clear the floor edge)
-LEVELER = 0.22                                          # dock leveler: hinged at the table end, rests on the robot's open gate
+LEVELER = 0.26                                          # dock leveler: hinged at the table end, rests on the robot's open gate
 PUSH_X0 = 2.64                                          # pusher paddle face, stowed
 LIFT_TOP = FLOOR
 
@@ -101,12 +103,18 @@ def pusher_xml():
 
 
 def leveler_xml():
-    return (f'<body name="leveler" pos="{TAB_X1 + 0.005:.4f} 0 {CZ:.4f}"><joint name="lev_j" type="hinge" axis="0 -1 0" range="-0.3 1.75" damping="1" armature="0.02"/>'
-            f'<geom name="lev_plate" type="box" pos="{LEVELER / 2:.4f} 0 -0.004" size="{LEVELER / 2:.4f} 0.13 0.004" mass="0.8" rgba="0.80 0.82 0.85 1" '
-            f'friction="0.25 0.005 0.0001" priority="1" contype="2" conaffinity="6"/>'
-            # lead-in guides: funnel inner faces from +-0.162 m at the hinge to +-0.130 m at the tip (paddle +-0.12, gate rails +-0.125)
-            + "".join(f'<geom type="box" pos="{LEVELER / 2:.4f} {s * 0.150:.4f} 0.03" size="{LEVELER / 2 + 0.002:.4f} 0.004 0.03" euler="0 0 {-s * math.atan2(0.032, LEVELER):.4f}" '
-                      f'mass="0.1" rgba="0.95 0.75 0.10 1" friction="0.2 0.005 0.0001" priority="1" contype="2" conaffinity="4"/>' for s in (1, -1))
+    """Powered dock leveler: hinged at the shuttle end, 3 driven rollers, rests on the robot's open gate."""
+    rs = []
+    for k, lx in enumerate((0.012, 0.085, 0.160)):
+        rs.append(f'<body name="lvr{k}" pos="{lx:.3f} 0 -0.012"><joint name="lvr{k}_j" type="hinge" axis="0 1 0" damping="0.01" armature="0.003"/>'
+                  f'<geom type="cylinder" size="0.012 0.112" zaxis="0 1 0" mass="0.15" rgba="0.70 0.72 0.75 1" friction="0.9 0.005 0.0001" priority="1" contype="2" conaffinity="6"/></body>')
+    return (f'<body name="leveler" pos="{TAB_X1 + 0.035:.4f} 0 {CZ:.4f}"><joint name="lev_j" type="hinge" axis="0 -1 0" range="-0.45 1.75" damping="1" armature="0.02"/>'
+            f'<geom name="lev_plate" type="box" pos="{LEVELER / 2:.4f} 0 -0.028" size="{LEVELER / 2:.4f} 0.118 0.004" mass="0.8" rgba="0.80 0.82 0.85 1" '
+            f'friction="0.2 0.005 0.0001" priority="1" contype="2" conaffinity="6"/>'
+            + "".join(rs)
+            # lead-in guides (ride over the gate rails): funnel inner faces from +-0.214 m at the hinge (= shuttle rails) to +-0.130 m at the tip
+            + "".join(f'<geom type="box" pos="{LEVELER / 2:.4f} {s * 0.176:.4f} 0.03" size="{math.hypot(LEVELER, 0.084) / 2 + 0.002:.4f} 0.004 0.03" euler="0 0 {-s * math.atan2(0.084, LEVELER):.4f}" '
+                      f'mass="0.1" rgba="0.95 0.75 0.10 1" friction="0.2 0.005 0.0001" priority="1" contype="1" conaffinity="0"/>' for s in (1, -1))
             + '</body>')
 
 
@@ -168,6 +176,7 @@ def build(seed=0, n=6, grade=0.0, crown=0.0, mu_range=(0.35, 0.6), m_max=G.PARCE
 <actuator>{G.robot_actuators()}
 {ract}
 <position name="leveler" joint="lev_j" kp="20" kv="2" forcerange="-8 8" forcelimited="true"/>
+<velocity name="lvr0" joint="lvr0_j" kv="0.3" forcerange="-3 3" forcelimited="true"/><velocity name="lvr1" joint="lvr1_j" kv="0.3" forcerange="-3 3" forcelimited="true"/><velocity name="lvr2" joint="lvr2_j" kv="0.3" forcerange="-3 3" forcelimited="true"/>
 <position name="shuttle" joint="shut_j" kp="3000" kv="400" forcerange="-200 200" forcelimited="true"/>
 <position name="lift" joint="lift_j" kp="40000" kv="6000" forcerange="-3000 3000" forcelimited="true"/>
 </actuator>
@@ -177,6 +186,7 @@ def build(seed=0, n=6, grade=0.0, crown=0.0, mu_range=(0.35, 0.6), m_max=G.PARCE
 
 class VanConveyor:
     V_LANE, V_CROSS, V_PUSH, V_BELT = 0.30, 0.30, 0.25, 0.15
+    V_FEED = 0.15          # shuttle + powered leveler feed speed
 
     def __init__(self, seed=0, n=6, grade=0.0, crown=0.0, video=None, mu_range=(0.35, 0.6), m_max=G.PARCEL_MAX["m"], m_min=0.3, cam=None):
         xml, self.ps, self.reg = build(seed, n, grade, crown, mu_range, m_max, m_min)
@@ -212,6 +222,8 @@ class VanConveyor:
     def shuttle_run(self, v):
         for n_, _ in self.reg["S"]:
             self.d.ctrl[self.a(n_)] = v / R_ROLL
+        for k in range(3):                                  # powered leveler runs with the shuttle
+            self.d.ctrl[self.a(f"lvr{k}")] = v / 0.012
 
     def shuttle_to(self, y, T=None):
         q0 = float(self.d.ctrl[self.a("shuttle")])
@@ -241,7 +253,8 @@ class VanConveyor:
         self.shuttle_to(0.0)
         staged = d.time
         sim.status = f"parcel {i+1}: feed onto robot"
-        d.ctrl[self.a("gate")] = G.GATE["bridge"]
+        d.ctrl[self.a("gate")] = GATE_LOAD
+        d.ctrl[self.a("hatch")] = 1.4                     # clamshell open: room for tall parcels coming down the bridge
         sim.wait(0.6)
         d.ctrl[self.a("leveler")] = -0.25
         sim.wait(0.6)
@@ -249,7 +262,7 @@ class VanConveyor:
         front_stop = d.xpos[self.base][0] + G.MOD["in_x1"]
         at_stop = lambda: self.pos(i)[0] + P["L"] / 2 > front_stop - 0.012
         G.set_belt(sim, self.V_BELT)
-        self.shuttle_run(self.V_BELT)
+        self.shuttle_run(self.V_FEED)
         retries = 0
         for attempt in range(2):
             t2 = d.time
@@ -260,14 +273,15 @@ class VanConveyor:
             retries += 1                                    # jam: reverse briefly and try again
             sim.status = f"parcel {i+1}: jam, retry"
             G.set_belt(sim, -0.08); self.shuttle_run(-0.08); sim.wait(0.6)
-            G.set_belt(sim, self.V_BELT); self.shuttle_run(self.V_BELT)
+            G.set_belt(sim, self.V_BELT); self.shuttle_run(self.V_FEED)
         G.set_belt(sim, 0.0); self.shuttle_run(0.0)
         loaded = bool(at_stop())
         sim.status = f"parcel {i+1}: leveler up, gate shut"
         d.ctrl[self.a("leveler")] = 1.6
         sim.wait(0.6)
         if loaded:                                          # the gate only shuts on a parcel the ToF sees at the stop
-            G.ramp_gate(sim, G.GATE["bridge"], G.GATE["closed"], 1.0)
+            G.ramp_gate(sim, GATE_LOAD, G.GATE["closed"], 1.0)
+            d.ctrl[self.a("hatch")] = 0.0
         sim.wait(0.5)
         self.carry = None
         res = self.check(i)
