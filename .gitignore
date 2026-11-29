@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 *.mp4
 *.blend1
+third_party/
