@@ -1,8 +1,8 @@
 # 9. Go2 Courier: Unitree Go2 Air + belt-floor cargo module, and the conveyor-fed van
 
 **Headline:** a Go2 Air carrying a 2 kg belt-floor cargo module lays parcels on the doormat in
-**200 of 200** randomized simulated drop-offs (about 3 in 4 the right way up; the rest are tall, short boxes that land on
-their end). The rebuilt van (sequenced roller lanes, shuttle car, powered dock leveler, robot lift) loads the robot
+**199 of 200** randomized simulated drop-offs (the 200th landed flat 5 cm past the mat; 70% the right way up, the rest
+are tall, short boxes that land on their end). The rebuilt van (sequenced roller lanes, shuttle car, powered dock leveler, robot lift) loads the robot
 in about **10 s of dock time**, with **91% of loads placed** on flat ground. Every miss was caught as a jam: the gate stays
 open and the parcel stays in the system. The open problem is the slope-to-flat transition at the robot's gate.
 
@@ -55,11 +55,11 @@ How the design got there (40 random parcels per setting):
 | + clamshell hatch + ramp to the ground | 13 to 16 / 40 | steep ramp: long parcels end up leaning on it, standing on end |
 | + walk forward while feeding (lay-down) | 24 to 26 / 40 | ramp friction (MuJoCo was using cardboard's mu on the ramp) |
 | + UHMW ramp face (mu 0.2) | **39 / 40** | one parcel 25 cm wide jammed between the ramp rails: width limit set to 24 cm |
-| Final, 200 randomized parcels | **200 / 200** (see `out/go2/dropoff_results.json`) | |
+| Final (with powered gate rollers), 200 randomized parcels | **199 / 200** on the mat (`out/go2/dropoff_results.json`) | one parcel landed flat 5 cm past the mat edge |
 
-Crouch depth and nose-up pitch made no difference; slide angle 20 to 25 deg was best. **Right way up:** about 73%.
-Every "on its end" landing is a box taller than about half its length. Landing shock is about 3 to 4 g
-(a 15 to 20 cm drop for a cardboard box). Joint torque peaks at 75 to 82% of the Go2's limits in the crouch with a
+Crouch depth and nose-up pitch made no difference; slide angle 20 to 25 deg was best. **Right way up:** 140 of 200 (70%).
+Every "on its end" landing is a box taller than about half its length. Landing shock is 3.7 g median, 4.3 g max
+(similar to a 15 to 20 cm drop for a cardboard box). Joint torque peaks at 75 to 82% of the Go2's limits in the crouch with a
 4.5 kg parcel.
 
 The forward walk is applied kinematically in simulation (trunk pulled forward through a weld, legs held in the crouch

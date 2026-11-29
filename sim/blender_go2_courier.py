@@ -463,7 +463,7 @@ if __name__ == "__main__":
         "dropoff": dict(pose=dict(height=0.17, pitch=math.radians(6), gate=-math.pi / 2 - math.radians(20), hatch=1.4, ext=M["ext_len"]),
                         parcel="slide", cam=((-1.15, -0.95, 0.55), (-0.35, 0.0, 0.18), 45), title=None),
         "exploded": dict(pose=dict(height=0.27, gate=-math.pi / 2, hatch=0.6, ext=0.09), parcel=None, explode=0.09,
-                         cam=((1.25, -1.45, 1.1), (-0.05, 0.0, 0.55), 42), title="Go2 Courier cargo module, exploded"),
+                         cam=((1.55, -1.75, 1.35), (-0.05, 0.0, 0.62), 40), title="Go2 Courier cargo module, exploded"),
     }
     if not only or "van" in only:
         import van_conveyor as VC
